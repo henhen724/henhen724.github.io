@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="{{ "/#publications" | relURL }}">Publications</a>
+      {{- if .IsHome }}
+      <button type="button" class="view-toggle" onclick="__setView('3d')">3D view</button>
+      <span id="view-error" class="view-error" role="status" hidden></span>
+      {{- end }}
+    </nav>
+  </div>
+</header>

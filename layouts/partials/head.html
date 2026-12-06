@@ -1,0 +1,49 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="author" content="{{ site.Params.author }}">
+  <link rel="icon" href="{{ "favicon.png" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  {{- if .IsHome }}
+  {{/* Wide screens with a mouse open on the 3D sushi bar; phones and narrow windows get the list page.
+       The header's "3D view" button forces the scene on any screen at least 700px wide. */}}
+  <script>
+  (function () {
+    var h = document.documentElement;
+    var auto = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
+    var roomy = matchMedia('(min-width: 700px)');
+    var failed = false;
+    function pref() { try { return localStorage.getItem('view'); } catch (e) { return window.__viewPref || null; } }
+    function gl() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+    var hasGL = gl();
+    function apply() {
+      var p = pref();
+      var ok = hasGL && !failed && roomy.matches;
+      h.classList.toggle('can-3d', ok);
+      h.classList.toggle('desktop', ok && (p === '3d' || (auto.matches && p !== 'list')));
+      document.dispatchEvent(new Event('viewchange'));
+    }
+    window.__setView = function (v) {
+      window.__viewPref = v;
+      try { localStorage.setItem('view', v); } catch (e) {}
+      apply();
+    };
+    window.__sceneFailed = function (err) {
+      failed = true;
+      apply();
+      var el = document.getElementById('view-error');
+      if (el) { el.textContent = '3D view failed: ' + (err && err.message ? err.message : err); el.hidden = false; }
+    };
+    auto.addEventListener('change', apply);
+    roomy.addEventListener('change', apply);
+    if (!hasGL) document.addEventListener('DOMContentLoaded', function () { window.__sceneFailed('WebGL is unavailable in this browser'); });
+    apply();
+  })();
+  </script>
+  <script type="importmap">{"imports": {"three": "{{ "js/vendor/three.module.min.js" | relURL }}"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+  {{- end }}
+</head>

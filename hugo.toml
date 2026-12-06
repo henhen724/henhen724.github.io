@@ -1,0 +1,16 @@
+baseURL = 'https://henhen724.github.io/'
+languageCode = 'en-us'
+title = 'Henry Hunt'
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[params]
+  author = 'Henry Hunt'
+  # Author-list spellings to highlight in publication entries.
+  selfNames = ['Henry Hunt', 'Henry S. Hunt']
+  orcid = 'https://orcid.org/0000-0001-6232-4842'
+  github = 'https://github.com/henhen724'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

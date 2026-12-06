@@ -1,0 +1,153 @@
+# One entry per distinct work. Preprints that became journal articles are
+# merged into the journal entry; `arxiv` holds the preprint link.
+# status: journal | conference | preprint
+
+- title: "An exact information theory of generalization phase transitions in Bayesian diffusion models"
+  authors: ["Henry Hunt", "Mason Kamb", "Surya Ganguli"]
+  status: conference
+  venue: "NeurIPS 2026 (Poster)"
+  year: 2026
+  url: "https://openreview.net/forum?id=SmybBxKaYv"
+  url_label: "OpenReview"
+  arxiv: "https://arxiv.org/abs/2607.08041"
+  arxiv_label: "arXiv:2607.08041"
+  abstract: >-
+    How diffusion models circumvent the curse of dimensionality to learn complex distributions
+    over high dimensional spaces from a finite training set, instead of memorizing it, remains a
+    fundamental mystery. To address this, we introduce analytically tractable Bayesian
+    information restricted diffusion (BIRD) models, in which each pixel observes restricted
+    information about noisy data. A BIRD model time-reverses diffusion by inferring which past
+    training sample produced its current restricted observation using the Bayesian posterior.
+    This model class generalizes existing analytical diffusion models that use spatially local
+    information restriction. We show that spatially local BIRD models closely approximate
+    trained diffusion models \textit{early in training}, across different architectures such as
+    UNets and DiTs. Under minimal assumptions on the data distribution, we identify an
+    information-theoretic phase boundary between memorization and generalization in the joint
+    space of amount of training data, time in the reverse generative process, and amount of
+    information restriction: a BIRD model memorizes when the mutual information between its
+    restricted noisy observations and the training data exceeds the log number of training
+    points, and it generalizes otherwise. Experiments across a range of datasets confirm our
+    theoretically predicted location for the transition. We find that generation proceeds near
+    the edge of memorization: both spatially local BIRD models and early-training diffusion
+    models track the memorization-generalization phase boundary by increasingly restricting
+    information over time. Overall, our results reveal a fundamental role for information
+    restriction in generative AI to circumvent the curse of dimensionality.
+
+- title: "CMT-Benchmark: A Benchmark for Condensed Matter Theory Built by Expert Researchers"
+  authors: ["Haining Pan", "James V Roggeveen", "Erez Berg", "Juan Felipe Carrasquilla Alvarez", "Debanjan Chowdhury", "Surya Ganguli", "Federico Ghimenti", "Juraj Hasik", "Henry S. Hunt", "Hong-Chen Jiang", "Mason Kamb", "Ying-Jer Kao", "Ehsan Khatami", "Michael J Lawler", "Di Luo", "Titus Neupert", "Xiaoliang Qi", "Michael Brenner", "Eun-Ah Kim"]
+  status: conference
+  venue: "ICLR 2026 (Poster)"
+  year: 2026
+  url: "https://openreview.net/forum?id=pX6B28ynNh"
+  url_label: "OpenReview"
+  arxiv: "https://arxiv.org/abs/2510.05228v2"
+  arxiv_label: "arXiv:2510.05228v2"
+  abstract: >-
+    Large language models (LLMs) have shown remarkable progress in coding and math
+    problem-solving, but evaluation on advanced research-level problems in hard sciences remains
+    scarce. To fill this gap, we present CMT-Benchmark, a dataset of 50 problems covering
+    condensed matter theory (CMT) at the level of an expert researcher. Topics span analytical
+    and computational approaches in quantum many-body, and classical statistical mechanics. The
+    dataset was designed and verified by a panel of expert researchers from around the world. We
+    built the dataset through a collaborative environment that challenges the panel to write and
+    refine problems they would want a research assistant to solve, including Hartree-Fock, exact
+    diagonalization, quantum/variational Monte Carlo, density matrix renormalization group
+    (DMRG), quantum/classical statistical mechanics, and model building. We evaluate LLMs by
+    programmatically checking solutions against expert-supplied ground truth. We developed
+    machine-grading, including symbolic handling of non-commuting operators via normal ordering.
+    They generalize across tasks too. Our evaluations show that frontier models struggle with
+    all of the problems in the dataset, highlighting a gap in the physical reasoning skills of
+    current LLMs. Notably, experts identified strategies for creating increasingly difficult
+    problems by interacting with the LLMs and exploiting common failure modes. The best model,
+    GPT5, solves 30\% of the problems; average across 17 models (GPT, Gemini, Claude, DeepSeek,
+    Llama) is 11.4\pm2.1\%. Moreover, 18 problems are solved by none of the 17 models, and 26 by
+    at most one. These unsolved problems span Quantum Monte Carlo, Variational Monte Carlo, and
+    DMRG. Answers sometimes violate fundamental symmetries or have unphysical scaling
+    dimensions. We believe this benchmark will guide development toward capable AI research
+    assistants and tutors.
+
+- title: "High-capacity associative memory in a quantum-optical spin glass"
+  authors: ["Brendan P. Marsh", "David Atri Schuller", "Yunpeng Ji", "Henry S. Hunt", "Surya Ganguli", "Sarang Gopalakrishnan", "Jonathan Keeling", "Benjamin L. Lev"]
+  status: journal
+  venue: "Science 394, 212 (2026)"
+  year: 2026
+  url: "https://doi.org/10.1126/science.aec3917"
+  url_label: "DOI"
+  arxiv: "https://arxiv.org/abs/2509.12202"
+  arxiv_label: "arXiv:2509.12202"
+  abstract: >-
+    The Hopfield model describes a neural network that stores memories using all-to-all-coupled
+    spins. Memory patterns are recalled under equilibrium dynamics. Storing too many patterns
+    breaks the associative recall process because frustration causes an exponential number of
+    spurious patterns to arise as the network becomes a spin glass. Despite this, memory recall
+    in a spin glass can be restored, and even enhanced, under quantum-optical nonequilibrium
+    dynamics because spurious patterns can now serve as reliable memories. We experimentally
+    observe associative memory with high storage capacity in a driven-dissipative spin glass
+    made of atoms and photons. The capacity surpasses the Hopfield limit by up to seven-fold in
+    a sixteen-spin network. Atomic motion boosts capacity by dynamically modifying connectivity
+    akin to short-term synaptic plasticity in neural networks, realizing a precursor to learning
+    in a quantum-optical system.
+
+- title: "A multimode cavity QED Ising spin glass"
+  authors: ["Brendan P. Marsh", "David Atri Schuller", "Yunpeng Ji", "Henry S. Hunt", "Giulia Z. Socolof", "Deven P. Bowman", "Jonathan Keeling", "Benjamin L. Lev"]
+  status: journal
+  venue: "Physical Review Letters 135, 160403 (2025)"
+  year: 2025
+  url: "https://doi.org/10.1103/x19r-pzyb"
+  url_label: "DOI"
+  arxiv: "https://arxiv.org/abs/2505.22658"
+  arxiv_label: "arXiv:2505.22658"
+  abstract: >-
+    We realize a driven-dissipative Ising spin glass using cavity QED in a novel ``4/7"
+    multimode geometry. Gases of ultracold atoms trapped within the cavity by optical tweezers
+    serve as effective spins. They are coupled via randomly signed, all-to-all Ising
+    cavity-mediated interactions. Networks of up to n = 25 spins are holographically imaged via
+    cavity emission. The system is driven through a frustrated transverse-field Ising
+    transition, and we show that the entropy of the spin glass states depends on the rate at
+    which the transition is crossed. Despite being intrinsically nonequilibrium, the system
+    exhibits phenomena associated with Parisi's theory of equilibrium spin glasses, namely
+    replica symmetry breaking (RSB) and ultrametric structure. For system sizes up to n = 16, we
+    measure the Parisi function q(x), Edwards-Anderson overlap q_EA, and ultrametricity
+    K-correlator; all indicate a deeply ordered spin glass under RSB. The system can serve as an
+    associative memory and enable aging and rejuvenation studies in driven-dissipative spin
+    glasses at the microscopic level.
+
+- title: "Directly observing replica symmetry breaking in a vector quantum-optical spin glass"
+  authors: ["Ronen M. Kroeze", "Brendan P. Marsh", "David Atri Schuller", "Henry S. Hunt", "Alexander N. Bourzutschky", "Michael Winer", "Sarang Gopalakrishnan", "Jonathan Keeling", "Benjamin L. Lev"]
+  status: journal
+  venue: "Science 389, 1122 (2025)"
+  year: 2025
+  url: "https://doi.org/10.1126/science.adu7710"
+  url_label: "DOI"
+  arxiv: "https://arxiv.org/abs/2311.04216"
+  arxiv_label: "arXiv:2311.04216"
+  abstract: >-
+    Spin glasses are quintessential examples of complex matter. Although much about their order
+    remains uncertain, abstract models of them inform, e.g., the classification of combinatorial
+    optimization problems, the magnetic ordering in metals with impurities, and artificial
+    intelligence -- where they form a mathematical basis for neural network computing and brain
+    modeling. We demonstrate the ability of an active quantum gas microscope to realize a spin
+    glass of a novel driven-dissipative and vector form. By microscopically visualizing its
+    glassy spin states, the technique allows us to directly measure replica symmetry breaking
+    and the resulting ultrametric hierarchical structure. Ultrametricity is known to be emergent
+    in models of evolution, protein folding, climate change, and infinite-range equilibrium spin
+    glasses; this work shows it to be directly observable in a physically realized system.
+
+- title: "The Potential Inversion Theorem"
+  authors: ["Alec Shelley", "Henry Hunt"]
+  status: preprint
+  venue: "arXiv:2305.07260v4 (2023)"
+  year: 2023
+  url: "https://arxiv.org/abs/2305.07260"
+  url_label: "arXiv"
+  abstract: >-
+    Quantum lattice models describe a wide array of physical systems, and are a canonical way to
+    numerically solve the Schrodinger equation. Here we prove the potential inversion theorem,
+    which says that wavefunction probability in these models is preserved under the sign
+    inversion of the potential energy as long as the initial conditions occupy strictly even or
+    odd lattice sites and are real up to a global phase. This implies that electron pairs time
+    evolve like positronium and therefore form bound states. We simulate the dynamics of these
+    paradoxical electronium pairs and show that they are bound together more strongly if their
+    charge is increased. We show how the potential inversion theorem illustrates several
+    seemingly unrelated physical phenomena, including Bloch oscillations, localization,
+    particle-hole symmetry, negative potential scattering, and magnetism.

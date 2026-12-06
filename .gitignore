@@ -1,4 +1,8 @@
-__site/
+public/
+resources/_gen/
+.hugo_build.lock
 .DS_Store
-node_modules/
-package-lock.json
+.preview/
+
+# Hermes image experiments (not used by the site)
+image-tests/

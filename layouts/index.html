@@ -1,0 +1,103 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero__inner">
+    <img class="hero__portrait" src="{{ "images/henry-portrait.jpg" | relURL }}" alt="Portrait of Henry Hunt" width="1050" height="1400" fetchpriority="high">
+    <div class="hero__identity">
+      <h1 class="hero__name">{{ site.Params.author }}</h1>
+      {{/* Henry: add your own biography here when ready. */}}
+      <ul class="hero__links">
+        {{ with site.Params.orcid }}<li><a href="{{ . }}">ORCID</a></li>{{ end }}
+        {{ with site.Params.github }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="section">
+  <h2 class="section__title">Publications</h2>
+  <ol class="pubs">
+    {{ range $pub := site.Data.publications }}
+    <li class="pub">
+      <div class="pub__meta">
+        <span class="badge badge--{{ .status }}">{{ .status | title }}</span>
+        <span class="pub__year">{{ .year }}</span>
+      </div>
+      <div class="pub__body">
+        <h3 class="pub__title"><a href="{{ .url }}">{{ .title }}</a></h3>
+        <p class="pub__authors">
+          {{- $last := sub (len .authors) 1 -}}
+          {{- range $i, $a := .authors -}}
+            {{- if in site.Params.selfNames $a }}<strong class="self">{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+            {{- if lt $i $last }}, {{ end -}}
+          {{- end -}}
+        </p>
+        <p class="pub__venue">{{ .venue }}</p>
+        <p class="pub__links">
+          <a href="{{ .url }}">{{ .url_label }}</a>
+          {{- with .arxiv }} <a href="{{ . }}">{{ $pub.arxiv_label | default "arXiv" }}</a>{{ end }}
+        </p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+
+<section class="section photo-section">
+  <h2 class="section__title">Photographs</h2>
+  <figure class="photo-feature">
+    <img src="{{ "images/henry-outdoors.jpg" | relURL }}" alt="Henry Hunt outdoors wearing a motorcycle helmet" width="620" height="1040" loading="lazy">
+  </figure>
+</section>
+{{/* ---- desktop sushi bar (shown only when <html> has the desktop class) ---- */}}
+{{- $imgRE := `(?i)\.(png|jpe?g|webp|gif|avif)$` -}}
+{{- $imgs := slice -}}
+{{- range $dir := slice "tv" "images" -}}
+  {{- if and (not $imgs) (fileExists (printf "static/%s" $dir)) -}}
+    {{- range readDir (printf "static/%s" $dir) -}}
+      {{- if and (not .IsDir) (findRE $imgRE .Name) -}}
+        {{- $img := dict "src" (printf "%s/%s" $dir .Name | relURL) -}}
+        {{- /* Record pixel size at build time so each TV can take its image's shape. */ -}}
+        {{- if findRE `(?i)\.(png|jpe?g|webp|gif)$` .Name -}}
+          {{- with imageConfig (printf "static/%s/%s" $dir .Name) -}}
+            {{- $img = merge $img (dict "w" .Width "h" .Height) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $imgs = $imgs | append $img -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+<div id="sushi-bar" class="bar">
+  <canvas aria-label="Sushi bar: click a chalkboard to read an abstract, or a TV to tune it in"></canvas>
+  <div class="bar__hud">
+    <span class="bar__name">{{ site.Params.author }}</span>
+    {{ with site.Params.orcid }}<a href="{{ . }}">ORCID</a>{{ end }}
+    {{ with site.Params.github }}<a href="{{ . }}">GitHub</a>{{ end }}
+    <button type="button" class="view-toggle" onclick="__setView('list')">List view</button>
+  </div>
+  <div class="bar__links" hidden></div>
+</div>
+{{- $sounds := dict -}}
+{{- range $name, $file := dict "eat" "eating.mp3" "sip" "drinking.mp3" -}}
+  {{- if fileExists (printf "static/sounds/%s" $file) -}}
+    {{- $sounds = merge $sounds (dict $name (printf "sounds/%s" $file | relURL)) -}}
+  {{- end -}}
+{{- end }}
+{{- /* Customer sprites: any of these PNGs in static/sprites replaces the built-in pixel art. */ -}}
+{{- $sprites := dict -}}
+{{- range slice "henry" "henry-talk" "mason" "mason-talk" "andrea" "andrea-talk" -}}
+  {{- if fileExists (printf "static/sprites/%s.png" .) -}}
+    {{- $sprites = merge $sprites (dict . (printf "sprites/%s.png" . | relURL)) -}}
+  {{- end -}}
+{{- end }}
+<script type="application/json" id="bar-data">{{ dict "pubs" site.Data.publications "images" $imgs "sounds" $sounds "sprites" $sprites | jsonify | safeJS }}</script>
+<script type="module">
+  const sceneURL = {{ "js/sushi-bar.js" | relURL }};
+  const go = () => {
+    if (!document.documentElement.classList.contains('desktop')) return;
+    import(sceneURL).then((m) => m.start()).catch((e) => { console.error(e); window.__sceneFailed(e); });
+  };
+  document.addEventListener('viewchange', go);
+  go();
+</script>
+{{ end }}
